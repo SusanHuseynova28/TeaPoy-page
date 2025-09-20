@@ -10,6 +10,7 @@ import { useState } from "react";
 
 export default function Home() {
   const [isShopHovered, setIsShopHovered] = useState(false);
+
   const SearchIcon = () => (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -152,12 +153,12 @@ export default function Home() {
               <button className="hover:text-orange-500 text-sm">SHOP ▾</button>
 
               {isShopHovered && (
-                <div className="absolute top-full left-1/4 transform -translate-x-1/2 w-[1100px] h-[400px] bg-black text-white z-50 flex">
-                  <div className="  w-1/3">
-                    <h3 className="hover:text-orange-500 text-xl p-20">
+                <div className="absolute rounded-2xl top-full left-1/2 transform -translate-x-1/2 w-[1100px] h-[400px] bg-black text-white z-50 flex p-6">
+                  <div className="w-1/6 flex flex-col items-center justify-center">
+                    <h3 className="hover:text-orange-500 text-xl ml-6">
                       Furniture
                     </h3>
-                    <ul className="mt-2 space-y-1 text-sm">
+                    <ul className="grid grid-cols-1 gap-6 text-sm text-center">
                       <li>
                         <Link
                           href="#"
@@ -177,7 +178,7 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500"
                         >
                           Office Chairs
                         </Link>
@@ -193,7 +194,7 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500"
                         >
                           Dining Chairs
                         </Link>
@@ -201,7 +202,7 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500"
                         >
                           Wardrobes
                         </Link>
@@ -217,15 +218,15 @@ export default function Home() {
                     </ul>
                   </div>
 
-                  <div className="">
-                    <h3 className="text-xl hover:text-orange-500">
+                  <div className="w-1/3 flex flex-col items-center justify-center">
+                    <h3 className="text-xl hover:text-orange-500 mb-6 cursor-pointer">
                       Decor & Accessories
                     </h3>
-                    <ul className="mt-20  text-sm">
+                    <ul className="grid grid-cols-1 gap-6 text-sm text-center">
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
                         >
                           Pillows & Throws
                         </Link>
@@ -233,7 +234,7 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
                         >
                           Wall Clocks
                         </Link>
@@ -241,7 +242,7 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
                         >
                           Wall Art & Mirrors
                         </Link>
@@ -249,7 +250,15 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
+                        >
+                          Pillows & Throws
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="#"
+                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
                         >
                           Seasonal Decor
                         </Link>
@@ -257,7 +266,7 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
                         >
                           Trending Decors
                         </Link>
@@ -265,7 +274,7 @@ export default function Home() {
                       <li>
                         <Link
                           href="#"
-                          className="block px-2 py-1  hover:text-orange-500"
+                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
                         >
                           Fire Pits
                         </Link>
@@ -273,15 +282,14 @@ export default function Home() {
                     </ul>
                   </div>
 
-                  {/* Images */}
-                  <div className=" w-[500px]  flex gap-6 items-center justify-center">
+                  <div className="w-[35rem] flex gap-6 items-center justify-center">
                     <div className="flex flex-col items-center">
                       <img
                         src="https://wdt-teapoy.myshopify.com/cdn/shop/files/shop-1-02_555ec476-4523-46a5-9357-e86e9085385b.jpg?v=1722316822&width=533"
                         alt="Bamboo Sofa"
-                        className="w-[450px] h-[400px] object-contain rounded"
+                        className="w-[550px] h-[300px] object-cover  rounded-2xl mb-2"
                       />
-                      <span className="text-xl font-medium mb-12">
+                      <span className="text-xl font-medium mt-4 hover:text-orange-500 cursor-pointer">
                         Bamboo Sofa
                       </span>
                     </div>
@@ -290,9 +298,9 @@ export default function Home() {
                       <img
                         src="https://wdt-teapoy.myshopify.com/cdn/shop/files/shop-3-01_81d870e0-f7b5-4151-bd38-48ca3f7b26d3.jpg?v=1722316896&width=533"
                         alt="Ceramic Art Set"
-                        className="w-[450px] h-[400px] object-contain rounded"
+                        className="w-[550px] h-[300px] object-cover rounded-2xl mb-2"
                       />
-                      <span className=" text-xl font-medium">
+                      <span className="text-xl font-medium mt-4 hover:text-orange-500 cursor-pointer">
                         Ceramic Art Set
                       </span>
                     </div>
@@ -300,14 +308,36 @@ export default function Home() {
                 </div>
               )}
             </li>
-
             <li>
               <Link href="/blog" className="hover:text-orange-500 text-sm">
                 BLOG
               </Link>
             </li>
+            <div className="relative inline-block text-center group top-0.5">
+              <button className="hover:text-orange-500 text-sm mt-6 flex items-center leading-normal">
+                PAGES ▾
+              </button>
 
-            <button className="hover:text-orange-500 text-sm">PAGES ▾</button>
+              <div
+                className="absolute left-1/2 -translate-x-1/2 mt-2
+               hidden group-hover:flex
+               w-[150px] h-[100px] rounded-lg border bg-black text-white shadow-lg gap-4
+               flex-col justify-center items-center"
+              >
+                <Link
+                  href="/about"
+                  className="text-sm py-2 w-full text-center  hover:text-orange-500"
+                >
+                  ABOUT
+                </Link>
+                <Link
+                  href="/faq"
+                  className="text-sm py-2 w-full text-center hover:text-orange-500"
+                >
+                  FAQ
+                </Link>
+              </div>
+            </div>
 
             <li>
               <Link href="/contact" className="hover:text-orange-500 text-sm">
@@ -316,7 +346,6 @@ export default function Home() {
             </li>
           </ul>
 
-          {/* Icons */}
           <div className="flex text-xl gap-4">
             <SearchIcon />
             <HeartIcon />
@@ -327,7 +356,6 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* Swiper */}
       <Swiper
         spaceBetween={0}
         centeredSlides={true}
