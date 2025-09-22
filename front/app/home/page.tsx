@@ -7,9 +7,12 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { useState } from "react";
+import { GiSofa } from "react-icons/gi";
+import CartSidebar from "../_components/SideBar";
 
 export default function Home() {
   const [isShopHovered, setIsShopHovered] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const SearchIcon = () => (
     <svg
@@ -120,8 +123,8 @@ export default function Home() {
         />
       </Head>
 
-      <header className="fixed w-full z-50 text-white bg-black">
-        <nav className="container flex justify-around items-center">
+      <header className="fixed w-full z-50 text-white bg-black ">
+        <nav className="container flex justify-around items-center gap-24">
           <img
             src="https://wdt-teapoy.myshopify.com/cdn/shop/files/logo.svg?v=1719825267&width=320"
             alt="Teapoy"
@@ -153,137 +156,221 @@ export default function Home() {
               <button className="hover:text-orange-500 text-sm">SHOP ▾</button>
 
               {isShopHovered && (
-                <div className="absolute rounded-2xl top-full left-1/2 transform -translate-x-1/2 w-[1100px] h-[400px] bg-black text-white z-50 flex p-6">
-                  <div className="w-1/6 flex flex-col items-center justify-center">
-                    <h3 className="hover:text-orange-500 text-xl ml-6">
+                <div className="absolute rounded-2xl top-6 left-20  transform border -translate-x-1/2 w-[1100px] h-[400px] bg-black text-white z-50 flex ">
+                  <div className="w-1/5 flex flex-col items-center  justify-center gap-6">
+                    <h3 className="hover:text-orange-500 text-xl  cursor-pointer  ">
                       Furniture
                     </h3>
-                    <ul className="grid grid-cols-1 gap-6 text-sm text-center">
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
-                        >
-                          Writing Desks
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
-                        >
-                          Computer Desks
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
-                        >
-                          Office Chairs
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
-                        >
-                          File Cabinets
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
-                        >
-                          Dining Chairs
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
-                        >
-                          Wardrobes
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500"
-                        >
-                          King Beds
-                        </Link>
-                      </li>
+                    <ul className="grid grid-cols-1 gap-6 text-sm pr-6">
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block w-full transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500"
+                          >
+                            Writing Desks
+                          </Link>
+                        </li>
+                      </div>
+                      <div className="flex gap-3  hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500"
+                          >
+                            Computer Desks
+                          </Link>
+                        </li>
+                      </div>{" "}
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500"
+                          >
+                            Office Chairs
+                          </Link>
+                        </li>
+                      </div>{" "}
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500"
+                          >
+                            File Cabinets
+                          </Link>
+                        </li>
+                      </div>{" "}
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500"
+                          >
+                            Dining Chairs
+                          </Link>
+                        </li>
+                      </div>
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500"
+                          >
+                            Wardrobes
+                          </Link>
+                        </li>
+                      </div>
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500"
+                          >
+                            King Beds
+                          </Link>
+                        </li>
+                      </div>
                     </ul>
                   </div>
 
-                  <div className="w-1/3 flex flex-col items-center justify-center">
-                    <h3 className="text-xl hover:text-orange-500 mb-6 cursor-pointer">
+                  <div className="w-1/4 flex flex-col items-center justify-center gap-6">
+                    <h3 className="text-xl hover:text-orange-500  cursor-pointer mb-6">
                       Decor & Accessories
                     </h3>
-                    <ul className="grid grid-cols-1 gap-6 text-sm text-center">
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
-                        >
-                          Pillows & Throws
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
-                        >
-                          Wall Clocks
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
-                        >
-                          Wall Art & Mirrors
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
-                        >
-                          Pillows & Throws
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
-                        >
-                          Seasonal Decor
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
-                        >
-                          Trending Decors
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="#"
-                          className="block px-2 py-1 hover:text-orange-500 cursor-pointer"
-                        >
-                          Fire Pits
-                        </Link>
-                      </li>
+                    <ul className="grid grid-cols-1 gap-6 text-sm ">
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 "
+                          >
+                            Pillows & Throws
+                          </Link>
+                        </li>
+                      </div>
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 "
+                          >
+                            Wall Clocks
+                          </Link>
+                        </li>
+                      </div>
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500 cursor-pointer"
+                          >
+                            Wall Art & Mirrors
+                          </Link>
+                        </li>
+                      </div>
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500 cursor-pointer"
+                          >
+                            Pillows & Throws
+                          </Link>
+                        </li>
+                      </div>
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500 cursor-pointer"
+                          >
+                            Seasonal Decor
+                          </Link>
+                        </li>
+                      </div>{" "}
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500 cursor-pointer"
+                          >
+                            Trending Decors
+                          </Link>
+                        </li>
+                      </div>{" "}
+                      <div className="flex gap-3 hover:text-orange-500 cursor-pointer">
+                        <p>
+                          {" "}
+                          <GiSofa />
+                        </p>
+                        <li>
+                          <Link
+                            href="#"
+                            className="block transition-transform duration-300 ease-in-out hover:translate-x-2 px-2 py-1 hover:text-orange-500 cursor-pointer"
+                          >
+                            Fire Pits
+                          </Link>
+                        </li>
+                      </div>
                     </ul>
                   </div>
 
                   <div className="w-[35rem] flex gap-6 items-center justify-center">
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center gap-4">
                       <img
                         src="https://wdt-teapoy.myshopify.com/cdn/shop/files/shop-1-02_555ec476-4523-46a5-9357-e86e9085385b.jpg?v=1722316822&width=533"
                         alt="Bamboo Sofa"
@@ -294,13 +381,13 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center gap-4">
                       <img
                         src="https://wdt-teapoy.myshopify.com/cdn/shop/files/shop-3-01_81d870e0-f7b5-4151-bd38-48ca3f7b26d3.jpg?v=1722316896&width=533"
                         alt="Ceramic Art Set"
                         className="w-[550px] h-[300px] object-cover rounded-2xl mb-2"
                       />
-                      <span className="text-xl font-medium mt-4 hover:text-orange-500 cursor-pointer">
+                      <span className="text-xl font-medium  hover:text-orange-500 cursor-pointer">
                         Ceramic Art Set
                       </span>
                     </div>
@@ -320,22 +407,26 @@ export default function Home() {
 
               <div
                 className="absolute left-1/2 -translate-x-1/2 mt-2
-               hidden group-hover:flex
-               w-[150px] h-[100px] rounded-lg border bg-black text-white shadow-lg gap-4
-               flex-col justify-center items-center"
+  hidden group-hover:flex
+  w-[150px] h-[100px] rounded-lg border bg-black text-white shadow-lg gap-3
+  flex-col justify-center items-center"
               >
-                <Link
-                  href="/about"
-                  className="text-sm py-2 w-full text-center  hover:text-orange-500"
-                >
-                  ABOUT
-                </Link>
-                <Link
-                  href="/faq"
-                  className="text-sm py-2 w-full text-center hover:text-orange-500"
-                >
-                  FAQ
-                </Link>
+                <div className="flex  gap-2 hover:text-orange-500">
+                  <GiSofa className="text-md" />
+                  <Link
+                    href="/about"
+                    className="text-sm  hover:text-orange-500"
+                  >
+                    ABOUT
+                  </Link>
+                </div>
+
+                <div className="flex gap-2  hover:text-orange-500">
+                  <GiSofa className="text-md" />
+                  <Link href="/faq" className="text-sm hover:text-orange-500">
+                    FAQ
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -350,7 +441,7 @@ export default function Home() {
             <SearchIcon />
             <HeartIcon />
             <HeaderIcon />
-            <WishlistIcon />
+            <CartSidebar/>
             <FiUser />
           </div>
         </nav>
