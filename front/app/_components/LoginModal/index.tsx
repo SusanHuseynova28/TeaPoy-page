@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
+
 interface Props {
   isOpen: boolean;
   onClose: () => void;
@@ -69,9 +70,11 @@ export default function LoginModal({ isOpen, onClose }: Props) {
             <div className="hover:text-orange-500 cursor-pointer text-white transition-colors">
               Forget your password?
             </div>
+            <Link href="/signup">
             <div className="hover:text-orange-500 cursor-pointer text-white transition-colors">
               Signup
             </div>
+            </Link>
           </div>
 
           <button
@@ -81,15 +84,16 @@ export default function LoginModal({ isOpen, onClose }: Props) {
             SIGN IN
           </button>
         </form>
-        <Link href="/sign">
+
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-200 w-[40px] h-[40px] rounded-full bg-orange-500 hover:bg-white hover:text-black text-2xl transition-colors flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-white"
         >
           ✖
         </button>
-        </Link>
+       
       </div>
     </div>
+
   );
 }

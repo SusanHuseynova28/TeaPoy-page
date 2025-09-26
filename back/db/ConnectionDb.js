@@ -1,13 +1,34 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
-const connection = async () => {
+const ConnectionDb = async () => {
   try {
-    await mongoose.connect(process.env.DATABASE_URL);
-    console.log("Connected to MongoDB successfully!");
+    const databaseUrl = process.env.DATABASE_URL;
+    
+    if (!databaseUrl) {
+      throw new Error('DATABASE_URL is not defined in environment variables');
+    }
+
+    console.log('🔗 Connecting to MongoDB...');
+    
+    // Modern mongoose connection
+    await mongoose.connect(databaseUrl);
+    
+    console.log(`✅ MongoDB Connected: ${mongoose.connection.host}`);
+    console.log(`📊 Database: ${mongoose.connection.name}`);
+    
+    // Connection event listeners
+    mongoose.connection.on('error', (err) => {
+      console.error('MongoDB connection error:', err);
+    });
+    
+    mongoose.connection.on('disconnected', () => {
+      console.log('MongoDB disconnected');
+    });
+    
   } catch (error) {
-    console.error("MongoDB Connection Error:", error.message);
+    console.error('❌ Database connection error:', error.message);
     process.exit(1);
   }
 };
 
-module.exports = connection;
+module.exports = ConnectionDb;
